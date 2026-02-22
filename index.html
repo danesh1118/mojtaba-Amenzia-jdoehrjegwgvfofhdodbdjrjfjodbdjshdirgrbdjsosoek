@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amnezia VPN - Official Panel 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00d0ff;
+            --secondary: #7b00ff;
+            --bg: #0a0f1a;
+            --card-bg: rgba(15, 25, 45, 0.75);
+            --text: #e0e7ff;
+            --border: rgba(0, 208, 255, 0.2);
+            --glow: 0 0 15px rgba(0, 208, 255, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #0a0f1a, #1a2332);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .fixed-lang-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 8px 15px;
+            text-align: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .fixed-lang-bar button {
+            background: none;
+            border: 1px solid rgba(0,208,255,0.3);
+            color: var(--text);
+            padding: 4px 9px;
+            margin: 0 6px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: 0.3s;
+        }
+
+        .fixed-lang-bar button:hover {
+            background: rgba(0,208,255,0.2);
+        }
+
+        .fixed-lang-bar button.active {
+            background: var(--primary);
+            color: black;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 60px;
+            padding-bottom: 100px;
+        }
+
+        header {
+            background: url('https://thumbs.dreamstime.com/b/futuristic-neon-hallway-background-sci-fi-corridor-blue-purple-lights-modern-technology-abstract-wallpaper-digital-cyberspace-384802906.jpg') center/cover no-repeat;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: var(--glow);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,208,255,0.45), rgba(123,0,255,0.55));
+        }
+
+        header > * {
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        main {
+            padding: 20px 15px;
+        }
+
+        .section-title {
+            font-size: 1.7em;
+            text-align: center;
+            margin: 35px 0 25px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .country-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .country-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--glow);
+        }
+
+        .flag {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+
+        .country-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.4s ease;
+            box-shadow: 0 2px 8px rgba(0,208,255,0.3);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,208,255,0.4);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px auto 50px auto;
+            max-width: 800px;
+            padding: 0 15px;
+        }
+
+        .special-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 340px;
+            padding: 16px 24px;
+            font-size: 1.15em;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .buy-btn {
+            background: linear-gradient(45deg, #ff0066, #ff8800, #ff0066);
+            background-size: 200% 200%;
+            animation: pulse-buy 2.5s infinite;
+        }
+
+        .channel-btn {
+            background: linear-gradient(135deg, #0088cc, #00aaff);
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
+        }
+
+        .channel-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 180, 255, 0.7);
+        }
+
+        @keyframes pulse-buy {
+            0% { background-position: 0% 50%; box-shadow: 0 0 25px rgba(255, 80, 150, 0.6); }
+            50% { background-position: 100% 50%; box-shadow: 0 0 40px rgba(255, 140, 200, 0.9); }
+            100% { background-position: 0% 50%; box-shadow: 0 0 25px rgba(255, 80, 150, 0.6); }
+        }
+
+        .status-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 35px 25px;
+            margin: 35px auto;
+            max-width: 580px;
+            box-shadow: var(--glow);
+            text-align: center;
+        }
+
+        .status-info {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: rgba(0, 208, 255, 0.08);
+            border-radius: 14px;
+            border-left: 4px solid var(--primary);
+            font-size: 1.05em;
+        }
+
+        .status-item .label {
+            font-weight: 500;
+            opacity: 0.9;
+            color: #c0d0ff;
+        }
+
+        .status-item .value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .status-active {
+            color: #00ff9d !important;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .status-card {
+                padding: 25px 18px;
+                margin: 25px 15px;
+            }
+            
+            .status-item {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+                padding: 16px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        .downloads {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,208,255,0.3);
+        }
+
+        .download-btn i {
+            font-size: 1.4em;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0,208,255,0.4);
+        }
+
+        .guide {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 40px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .guide ol {
+            padding-right: 25px;
+            font-size: 1em;
+        }
+
+        .guide li {
+            margin: 12px 0;
+            padding: 10px;
+            background: rgba(0,208,255,0.05);
+            border-radius: 8px;
+            border-right: 3px solid var(--primary);
+        }
+
+        .floating-btns {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(10,15,30,0.8);
+            border-top: 1px solid var(--border);
+            font-size: 0.9em;
+            color: #a0a8c0;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 30px 15px; }
+            header h1 { font-size: 1.9em; }
+            .countries-grid { grid-template-columns: 1fr; }
+            .downloads { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed-lang-bar">
+        <button class="active" data-lang="fa">فارسی</button>
+        <button data-lang="en">English</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 data-lang="fa">Amnezia VPN - پنل رسمی ۲۰۲۵</h1>
+            <h1 data-lang="en" style="display:none;">Amnezia VPN - Official Panel 2025</h1>
+            <p data-lang="fa">کانفیگ‌های بروز و پرسرعت VIP</p>
+            <p data-lang="en" style="display:none;">Latest High-Speed VIP Configs</p>
+        </header>
+
+        <main>
+            <div class="action-buttons">
+                <a href="https://t.me/allmasvpn_bot" target="_blank" class="special-btn buy-btn">
+                    <i class="fas fa-crown"></i> خرید کانفیگ اختصاصی
+                </a>
+                <a href="https://t.me/V2RFA" target="_blank" class="special-btn channel-btn">
+                    <i class="fab fa-telegram-plane"></i> عضویت در کانال حرفه‌ای
+                </a>
+            </div>
+
+            <div class="status-card">
+                <h2 class="section-title" data-lang="fa">وضعیت اشتراک</h2>
+                <h2 class="section-title" data-lang="en" style="display:none;">Subscription Status</h2>
+
+                <div class="status-info">
+                    <div class="status-item">
+                        <span class="label" data-lang="fa">وضعیت:</span>
+                        <span class="label" data-lang="en" style="display:none;">Status:</span>
+                        <span class="value status-active">فعال / Active</span>
+                    </div>
+
+                    <div class="status-item">
+                        <span class="label" data-lang="fa">حجم باقی مانده:</span>
+                        <span class="label" data-lang="en" style="display:none;">Remaining Data:</span>
+                        <span class="value"><span id="remaining">50000.000</span> گیگابایت / GB</span>
+                    </div>
+
+                    <div class="status-item">
+                        <span class="label" data-lang="fa">حجم مصرفی:</span>
+                        <span class="label" data-lang="en" style="display:none;">Used Data:</span>
+                        <span class="value"><span id="used">0.000</span> گیگابایت / GB</span>
+                    </div>
+
+                    <div class="status-item">
+                        <span class="label" data-lang="fa">زمان باقی مانده:</span>
+                        <span class="label" data-lang="en" style="display:none;">Time Remaining:</span>
+                        <span class="value">
+                            <span id="time-left-fa"></span>
+                            <span id="time-left-en" style="display:none;"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" data-lang="fa">انتخاب سرور VIP</h2>
+            <h2 class="section-title" data-lang="en" style="display:none;">Select VIP Server</h2>
+
+            <div class="countries-grid">
+
+    <div class="country-card">
+        <div class="flag">🇩🇪</div>
+        <div class="country-name" data-lang="fa">آلمان</div>
+        <div class="country-name" data-lang="en" style="display:none;">Germany</div>
+        <button class="copy-btn" data-lang="fa">کپی کلید</button>
+        <button class="copy-btn" data-lang="en" style="display:none;">Copy Key</button>
+        <div class="config-text" style="display:none;">
+vless://be016e95-d119-44d7-8a79-677740d5116d@chatgpt.com:443?path=%2Fvless-tls&security=tls&encryption=none&host=nnet.online&type=ws&sni=vpn.nnet.online#Germany%201%20%F0%9F%87%A9%F0%9F%87%AA
+        </div>
+    </div>
+
+    <div class="country-card">
+        <div class="flag">🇩🇪</div>
+        <div class="country-name" data-lang="fa">آلمان ۲</div>
+        <div class="country-name" data-lang="en" style="display:none;">Germany 2</div>
+        <button class="copy-btn" data-lang="fa">کپی کلید</button>
+        <button class="copy-btn" data-lang="en" style="display:none;">Copy Key</button>
+        <div class="config-text" style="display:none;">
+vless://064059ce-23b9-45d3-953d-57d4c5092874@chatgpt.com:443?path=%2FeyJqdW5rIjoieUVOZzhGTTh2OWdLcVYzRCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0&security=tls&encryption=none&host=026.electrocellco-cf-026.workers.dev&type=ws&sni=026.elEctrOCELLCo-cF-026.wORKERs.deV#Germany%202%20%F0%9F%87%A9%F0%9F%87%AA
+        </div>
+    </div>
+
+    <div class="country-card">
+        <div class="flag">🇹🇷</div>
+        <div class="country-name" data-lang="fa">ترکیه</div>
+        <div class="country-name" data-lang="en" style="display:none;">Turkey</div>
+        <button class="copy-btn" data-lang="fa">کپی کلید</button>
+        <button class="copy-btn" data-lang="en" style="display:none;">Copy Key</button>
+        <div class="config-text" style="display:none;">
+vless://90b9fe99-5bd4-4fa8-a290-4987833adb22@chatgpt.com:443?path=%2FeyJqdW5rIjoiZGZqSnhwWmI5NzQiLCJwcm90b2NvbCI6InZsIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6WyI1LjEwLjIxNS4yNiIsIjIwNi4xNjYuMjUxLjkyIiwiMzcuNDguOTAuMTIwIiwiMTI1LjcuMjQuMjUxIiwiODAuNzYuMzIuMTIiXX0&security=tls&encryption=none&host=tck-cmhdwom6nlm1k50eelcbh6kum4ob.s90786383.workers.dev&fp=chrome&type=ws&sni=TCK-cmhdwom6Nlm1k50eeLCBh6kUM4Ob.S90786383.workErs.deV#Turkey%201%20%F0%9F%87%B9%F0%9F%87%B7
+        </div>
+    </div>
+
+    <div class="country-card">
+        <div class="flag">🇺🇸</div>
+        <div class="country-name" data-lang="fa">آمریکا</div>
+        <div class="country-name" data-lang="en" style="display:none;">USA</div>
+        <button class="copy-btn" data-lang="fa">کپی کلید</button>
+        <button class="copy-btn" data-lang="en" style="display:none;">Copy Key</button>
+        <div class="config-text" style="display:none;">
+vless://90b9fe99-5bd4-4fa8-a290-4987833adb22@chatgpt.com:443?path=%2FeyJqdW5rIjoiZGZqSnhwWmI5NzQiLCJwcm90b2NvbCI6InZsIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6W119%3Fed&security=tls&encryption=none&host=tck-cmhdwom6nlm1k50eelcbh6kum4ob.s90786383.workers.dev&fp=chrome&type=ws&sni=TCK-cmhdwom6Nlm1k50eeLCBh6kUM4Ob.S90786383.workErs.deV#USA%20%F0%9F%87%BA%F0%9F%87%B8%201
+        </div>
+    </div>
+
+    <div class="country-card">
+        <div class="flag">🇦🇿</div>
+        <div class="country-name" data-lang="fa">آذربایجان</div>
+        <div class="country-name" data-lang="en" style="display:none;">Azerbaijan</div>
+        <button class="copy-btn" data-lang="fa">کپی کلید</button>
+        <button class="copy-btn" data-lang="en" style="display:none;">Copy Key</button>
+        <div class="config-text" style="display:none;">
+vless://c3f75f0e-3fe6-4037-95be-ec869c453dfc@chatgpt.com:80?path=%2FeyJqdW5rIjoiZUtoUTZYaXU3TmIiLCJwcm90b2NvbCI6InZsIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6W119&security=none&encryption=none&host=024.electrocellco-cf-024.workers.dev&type=ws#Azerbaijan%201%20%F0%9F%87%A6%F0%9F%87%BF
+        </div>
+    </div>
+
+</div>
+
+            <h2 class="section-title" data-lang="fa">دانلود اپلیکیشن</h2>
+            <h2 class="section-title" data-lang="en" style="display:none;">Download App</h2>
+
+            <div class="downloads">
+                <a href="https://github.com/amnezia-vpn/amnezia-client/releases/latest/download/AmneziaVPN_Win_x64_Setup.exe" class="download-btn" target="_blank">
+                    <i class="fab fa-windows"></i>
+                    <span data-lang="fa">ویندوز</span>
+                    <span data-lang="en" style="display:none;">Windows</span>
+                </a>
+
+                <a href="https://play.google.com/store/apps/details?id=org.amnezia.vpn" class="download-btn" target="_blank">
+                    <i class="fab fa-google-play"></i>
+                    <span data-lang="fa">اندروید (گوگل پلی)</span>
+                    <span data-lang="en" style="display:none;">Android (Google Play)</span>
+                </a>
+
+                <a href="https://apps.apple.com/app/amneziavpn/id1600529900" class="download-btn" target="_blank">
+                    <i class="fab fa-app-store-ios"></i>
+                    <span data-lang="fa">iOS</span>
+                    <span data-lang="en" style="display:none;">iOS</span>
+                </a>
+
+                <a href="https://github.com/amnezia-vpn/amnezia-client/releases/latest/download/AmneziaVPN_Mac.dmg" class="download-btn" target="_blank">
+                    <i class="fab fa-apple"></i>
+                    <span data-lang="fa">مک</span>
+                    <span data-lang="en" style="display:none;">macOS</span>
+                </a>
+
+                <a href="https://github.com/amnezia-vpn/amnezia-client/releases/latest" class="download-btn" target="_blank">
+                    <i class="fab fa-linux"></i>
+                    <span data-lang="fa">لینوکس</span>
+                    <span data-lang="en" style="display:none;">Linux</span>
+                </a>
+            </div>
+
+            <div class="guide">
+                <h2 class="section-title" data-lang="fa">راهنمای اتصال</h2>
+                <h2 class="section-title" data-lang="en" style="display:none;">Connection Guide</h2>
+                <ol>
+                    <li data-lang="fa">اپ را از بالا دانلود و نصب کنید.</li>
+                    <li data-lang="en" style="display:none;">Download and install the app.</li>
+                    <li data-lang="fa">روی + کلیک کنید.</li>
+                    <li data-lang="en" style="display:none;">Click + to add connection.</li>
+                    <li data-lang="fa">کلید سرور را کپی و پیست کنید.</li>
+                    <li data-lang="en" style="display:none;">Copy and paste the server key.</li>
+                    <li data-lang="fa">اتصال برقرار شد!</li>
+                    <li data-lang="en" style="display:none;">Connected!</li>
+                </ol>
+            </div>
+        </main>
+
+        <footer>
+            <p data-lang="fa">&copy; 2026 Amnezia VPN - پنل رسمی VIP</p>
+            <p data-lang="en" style="display:none;">&copy; 2026 Amnezia VPN - Official VIP Panel</p>
+        </footer>
+    </div>
+
+    <script>
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                alert('کانفیگ با موفقیت کپی شد! حالا در Amnezia پیست کنید 🚀');
+            } catch (err) {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('کانفیگ کپی شد!');
+            }
+        }
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const configText = btn.parentElement.querySelector('.config-text').innerText;
+                copyToClipboard(configText);
+            });
+        });
+
+        document.querySelectorAll('.fixed-lang-bar button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.dataset.lang;
+
+                document.querySelectorAll('.fixed-lang-bar button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                document.querySelectorAll('[data-lang]').forEach(el => el.style.display = 'none');
+
+                document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                    el.style.display = el.tagName === 'BUTTON' || el.tagName === 'SPAN' ? 'inline-flex' : 'block';
+                });
+
+                document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+                document.documentElement.lang = lang;
+            });
+        });
+
+        const START_TIME = new Date('2026-02-22T06:10:00Z').getTime();
+        const TOTAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+        const TOTAL_VOLUME_GB = 20000;
+
+        const rates = [
+  124.760, 81.751, 99.252, 95.625, 131.553, 127.369, 142.453, 86.086,
+  109.535, 82.086, 95.305, 115.375, 81.858, 93.919, 125.492, 118.146,
+  95.431, 121.249, 136.660, 80.455, 136.407, 128.870, 103.818, 90.884,
+  147.005, 103.562, 86.492, 86.770, 139.325, 122.261, 136.499, 131.081,
+  117.536, 148.118, 106.497, 118.643, 138.058, 123.296, 140.319, 120.415,
+  129.320, 83.208, 95.953, 100.257, 85.585, 96.295, 87.070, 99.458,
+  124.498, 105.538, 105.913, 94.665, 98.688, 145.566, 125.362, 122.639,
+  91.980, 131.039, 91.438, 106.562
+];
+        const minute_sum = rates.reduce((a, b) => a + b, 0);
+
+        function updateUsage() {
+            const now = Date.now();
+            const elapsed_ms = Math.max(0, now - START_TIME);
+            const elapsed_seconds = Math.floor(elapsed_ms / 1000);
+
+            let used_mb = 0;
+            if (elapsed_seconds > 0) {
+                const complete_minutes = Math.floor(elapsed_seconds / 60);
+                const partial_seconds = elapsed_seconds % 60;
+                used_mb = complete_minutes * minute_sum;
+                for (let i = 0; i < partial_seconds; i++) {
+                    used_mb += rates[i];
+                }
+            }
+
+            let used_gb = used_mb / 1024;
+            used_gb = Math.min(used_gb, TOTAL_VOLUME_GB);
+            const remaining_gb = TOTAL_VOLUME_GB - used_gb;
+
+            document.getElementById('used').textContent = used_gb.toFixed(3);
+            document.getElementById('remaining').textContent = remaining_gb.toFixed(3);
+        }
+
+        function updateTime() {
+            const now = Date.now();
+            const diff = TOTAL_DURATION_MS - (now - START_TIME);
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('time-left-fa').textContent = `${days} روز، ${hours} ساعت، ${minutes} دقیقه، ${seconds} ثانیه`;
+                document.getElementById('time-left-en').textContent = `${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds`;
+            } else {
+                document.getElementById('time-left-fa').textContent = 'منقضی شده';
+                document.getElementById('time-left-en').textContent = 'Expired';
+                document.getElementById('remaining').textContent = '0.000';
+                document.getElementById('used').textContent = TOTAL_VOLUME_GB.toFixed(3);
+            }
+        }
+
+        setInterval(() => {
+            updateUsage();
+            updateTime();
+        }, 1000);
+
+        updateUsage();
+        updateTime();
+    </script>
+</body>
+  </html>
